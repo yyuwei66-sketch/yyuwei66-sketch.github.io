@@ -1,0 +1,47 @@
+html:lang(en) { --serif:Georgia,"Times New Roman","SimSun",serif; }
+#manual .reading { overflow-wrap:break-word; }
+/* The author signature opens the same book as the linen cover. */
+#byline { display:flex; gap:12px; margin-top:5px; align-items:center; }
+#byline button { padding:3px 0; font:italic 16px Georgia,var(--serif); color:inherit; border:0; background:none; text-shadow:0 1px 4px #211803; }
+#byline #profile::after { content:' ↗'; font-style:normal; font-size:12px; }
+#byline #language { font:14px var(--serif); padding-inline:4px; }
+html:lang(zh-CN) #byline #profile { font-style:normal; }
+#byline button:hover { text-decoration:underline; text-underline-offset:4px; }
+#corner #floor-nav { margin-top:3px; }
+#corner #floor-nav button { text-shadow:inherit; }
+#manual { height:min(530px,87dvh); }
+#manual .left h2 { margin:7% 0 9%; font-size:23px; }
+#manual .left button { padding:10px 0; font-size:15px; }
+#manual .left button:nth-child(4){ margin-top:13px; }
+#manual .right { padding:24px clamp(21px,3vw,34px) 15px; }
+#manual .right::before { display:none; }
+#manual .right header { display:flex; align-items:center; justify-content:space-between; padding-right:45px; gap:6px; border-bottom:1px solid #cfb68f70; }
+#manual small { font:italic 15px Georgia,var(--serif); }
+#manual .language { color:#566135; text-decoration:underline; text-underline-offset:4px; }
+#manual .contents { display:none; }
+#manual .reading { min-height:0; overflow:auto; scrollbar-width:thin; scrollbar-color:#d2b792 transparent; overscroll-behavior:contain; }
+#manual .reading h3 { font-size:23px; margin:19px 0 13px; line-height:1.17; text-wrap:balance; color:#653d2e; }
+#manual .reading p { font-size:15.5px; line-height:1.47; margin:0 0 12px; }
+#manual .reading .story { display:block; }
+#manual .reading .links { display:flex; gap:8px 17px; flex-wrap:wrap; margin:15px 0 6px; }
+#manual a { color:#586338; font-size:15px; text-decoration-color:#b39254; text-underline-offset:4px; }
+#manual a:hover { color:#924c29; }
+#manual .m-nav { padding-top:5px; }
+#manual :focus-visible { outline:2px solid #9e6337; outline-offset:-2px; }
+:lang(zh-CN) #manual .reading p { line-height:1.76; }
+@media(max-width:680px){
+  #manual .contents { display:block; font:14px var(--serif); background:transparent; color:inherit; min-width:0; max-width:75%; padding:8px 0; border:none; }
+  #manual small { display:none; }
+  #manual .language { flex-shrink:0; }
+  #corner #byline { margin-top:1px; }
+  #corner #floor-nav { gap:11px; margin-top:0; }
+  #manual .right { padding:16px 20px 10px; }
+  #manual .reading p { font-size:15px; }
+}
+@media(max-height:480px){
+  #manual .right { padding-block:8px; }
+  #manual .reading h3 { margin:9px 0; font-size:19px; }
+  #manual .left { padding-block:10px; }
+  #manual .left h2 { margin:0 0 6px; }
+  #manual .left button { padding:5px 0; }
+}

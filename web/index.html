@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuwei’s Little Tower</title>
+  <meta name="description" content="Yuwei Yang’s interactive 3D portfolio. Explore a four-storey tower and her research interests in world models and robot navigation." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="sky">
+    <div class="sky-layer" data-time="evening"></div>
+    <div class="sky-layer" data-time="morning"></div>
+    <div class="sky-layer" data-time="afternoon"></div>
+    <div class="sky-layer" data-time="dusk"></div>
+    <div class="sky-layer" data-time="night"></div>
+  </div>
+
+  <main id="stage">
+    <canvas id="scene"></canvas>
+    <header id="corner">
+      <div class="name">Yuwei’s Little Tower</div>
+      <div id="byline">
+        <button id="profile" aria-haspopup="dialog" aria-controls="manual">Yuwei Yang</button>
+        <button id="language" lang="zh-CN">中文</button>
+      </div>
+      <nav id="floor-nav">
+        <button data-floor="1">Parlor</button>
+        <button data-floor="2">Study</button>
+        <button data-floor="3">Workshop</button>
+        <button data-floor="4">Observatory</button>
+      </nav>
+    </header>
+    <div id="hover-label" hidden></div>
+    <div id="loading"><span id="load-label">Building the tower…</span> <span id="loading-pct">0%</span></div>
+    <div id="fade"></div>
+    <section id="room" hidden>
+      <h2 id="room-title"></h2>
+      <p id="room-note">This room is still taking shape. Come back soon!</p>
+      <button id="casement" aria-label="Hold to open" aria-pressed="false"><span></span>
+        <i id="window-cue" aria-hidden="true" hidden>
+          <svg width="34" height="38" viewBox="0 0 34 40" fill="#fff4d9" stroke="#84532a" stroke-width="1.6" stroke-linejoin="round">
+            <circle cx="12" cy="9" r="8" fill="none" stroke="#fff3ce"/>
+            <path d="M9 23V9a2.7 2.7 0 0 1 5.4 0v9a2.7 2.7 0 0 1 5.3.3v1a2.6 2.6 0 0 1 5.2 1v1.5a2.5 2.5 0 0 1 5 0v6q0 5-4 10H13L3 25q-1.6-5 3-3l3 3z"/>
+          </svg>
+          <b>Hold to open</b>
+        </i>
+      </button>
+      <div id="parlor-tools">
+        <button id="room-hint" aria-live="polite">Hold to open</button>
+        <button id="room-visit" hidden>Enter</button>
+        <button id="room-spin" aria-pressed="false">Orbit</button>
+        <button id="room-reset">Front</button>
+        <button id="room-zoom">Zoom in</button>
+      </div>
+      <button id="room-back">Back to tower</button>
+    </section>
+  </main>
+
+  <dialog id="manual" aria-label="Tower guide"></dialog>
+  <button id="manual-toggle" aria-label="Open guide"></button>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
